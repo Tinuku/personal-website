@@ -3,6 +3,11 @@
 window.SITE_DATA = {
   "revisions": [
     [
+      "0.7",
+      "2026-12-18",
+      "Rewrote the homelab entry to match the current setup; added the ESP32 weather station."
+    ],
+    [
       "0.6",
       "2026-11-22",
       "Redrew the sheet: drawing frame and title block, blueprint theme, status filters, progress per project, linkable entries."
@@ -89,8 +94,8 @@ window.SITE_DATA = {
       "title": "Homelab",
       "domain": "infra / linux",
       "status": "active",
-      "updated": "2026-06",
-      "details": "\n      <h5>Overview</h5>\n      <p>I run <code>Proxmox VE</code> on my own hardware to host Linux virtual machines and <code>Docker</code> containers, and use it to practise what the course taught.</p>\n      <h5>Work</h5>\n      <ul>\n        <li><span class=\"mk x\">[x]</span>Linux VMs (Debian, Ubuntu, Arch) — users, permissions, firewall rules</li>\n        <li><span class=\"mk t\">[~]</span>Hardening the services I run</li>\n      </ul>"
+      "updated": "2026-12",
+      "details": "\n      <h5>Overview</h5>\n      <p>A small home lab I run and administer myself. I build it with an AI assistant (<code>Claude Code</code>): I review and approve every step, and keep notes on what each change does and why.</p>\n      <h5>Work</h5>\n      <ul>\n        <li><span class=\"mk x\">[x]</span>Ubuntu Server 26.04 LTS on a mini PC: SSH key-only login, root login disabled, <code>ufw</code> firewall, automatic security updates</li>\n        <li><span class=\"mk x\">[x]</span>Services in <code>Docker Compose</code></li>\n        <li><span class=\"mk x\">[x]</span>Local LLM inference: <code>Ollama</code> on my laptop's GPU, served over the LAN to <code>Open WebUI</code> on the server, with access limited by the firewall</li>\n        <li><span class=\"mk x\">[x]</span>Several machines administered over SSH: Linux, Windows (OpenSSH) and a Raspberry Pi</li>\n        <li><span class=\"mk t\">[~]</span>Next: DHCP reservations, backups, monitoring, network segmentation</li>\n      </ul>"
     },
     {
       "no": "008",
@@ -100,6 +105,15 @@ window.SITE_DATA = {
       "status": "done",
       "updated": "2026",
       "details": "\n      <h5>Overview</h5>\n      <p>An app that grants or denies access by role, simulating an RFID keycard system.</p>\n      <h5>Clearance levels</h5>\n      <ul>\n        <li><span class=\"mk x\">[x]</span>Staff · Attendee · Admin</li>\n        <li><span class=\"mk x\">[x]</span>Every access decision checked against the card's role</li>\n      </ul>"
+    },
+    {
+      "no": "009",
+      "category": "electronics",
+      "title": "ESP32 Weather Station",
+      "domain": "embedded / sensors",
+      "status": "active",
+      "updated": "2026-12",
+      "details": "\n      <h5>Overview</h5>\n      <p>An <code>ESP32</code> with a <code>DS18B20</code> temperature sensor on 1-Wire and a <code>BMP180</code> temperature and pressure sensor on I2C. The question: how far is a cheap sensor from the official weather station at Otopeni airport, and why?</p>\n      <p>First reading, 8 December 2026: 27.06 °C and 27.30 °C (two sensors on two buses, 0.24 °C apart), 1006.73 hPa. Indoors.</p>\n      <h5>Status</h5>\n      <ul>\n        <li><span class=\"mk x\">[x]</span>Wired, soldered and flashed; reads both sensors</li>\n        <li><span class=\"mk x\">[x]</span>Small Python server (standard library + SQLite) with a live chart page, tested locally</li>\n        <li><span class=\"mk t\">[~]</span>Radiation shield, Stevenson-style in white PETG: designed, not printed yet</li>\n        <li><span class=\"mk\">[ ]</span>Running permanently outside, logging every minute</li>\n        <li><span class=\"mk\">[ ]</span>A month of data compared with Otopeni, and a write-up</li>\n      </ul>"
     }
   ],
   "vault": []
